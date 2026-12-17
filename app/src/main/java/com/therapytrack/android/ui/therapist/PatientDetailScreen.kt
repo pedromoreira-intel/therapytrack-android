@@ -535,7 +535,6 @@ private fun DetailsPage(patient: ApiPatient, onBack: () -> Unit, onNewNote: () -
             RowDivider(50.dp)
             CompactLinkRow(Icons.Outlined.AutoAwesome, stringResource(R.string.ai_section), onClick = onAiTools)
         }
-        ClientFeaturesSection(patient.id)
         SectionLabel(stringResource(R.string.reissue_invite))
         CompactCard {
             Column(Modifier.padding(14.dp)) {

@@ -476,12 +476,6 @@
     <string name="no_history">No data in this period.</string>
     <string name="shared_journal_section">Shared journal</string>
     <string name="no_shared_entries">The client has not shared any entries yet.</string>
-    <string name="client_app_section">What the client sees in their app</string>
-    <string name="cf_symptom_reporting">Symptom reporting</string>
-    <string name="cf_messaging">Messaging</string>
-    <string name="cf_journal">Journal</string>
-    <string name="cf_assessments">Questionnaires</string>
-    <string name="cf_ema">Daily check-ins</string>
     <string name="edit_client">Edit client</string>
     <string name="client_status">Status</string>
     <string name="cs_active">In treatment</string>

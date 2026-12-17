@@ -3,9 +3,7 @@ package com.therapytrack.android.core
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
@@ -356,13 +354,6 @@ class Api(val client: ApiClient) {
     suspend fun sharedJournal(patientId: Int): List<ApiJournalEntry> =
         list(ApiJournalEntry.serializer(), "/journal").filter { it.patientId == patientId }
 
-    suspend fun clientFeatures(patientId: Int): Map<String, Boolean> {
-        val obj = json.parseToJsonElement(client.request("GET", "/client-features/$patientId").body).jsonObject
-        return obj.mapValues { (_, v) -> v.jsonPrimitive.let { it.booleanOrNull ?: (it.intOrNull == 1) } }
-    }
-    suspend fun setClientFeature(patientId: Int, feature: String, enabled: Boolean) {
-        client.request("PUT", "/client-features/$patientId", buildJsonObject { put("feature_name", feature); put("enabled", enabled) })
-    }
     suspend fun updatePatient(id: Int, diagnosis: String?, status: String?, riskLevel: String?) {
         client.request("PUT", "/patients/$id", buildJsonObject {
             diagnosis?.let { put("diagnosis", it) }; status?.let { put("status", it) }; riskLevel?.let { put("risk_level", it) }

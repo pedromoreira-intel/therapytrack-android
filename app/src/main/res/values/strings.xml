@@ -499,12 +499,6 @@
     <string name="no_history">Sem dados neste período.</string>
     <string name="shared_journal_section">Diário partilhado</string>
     <string name="no_shared_entries">O cliente ainda não partilhou entradas.</string>
-    <string name="client_app_section">O que o cliente vê na app</string>
-    <string name="cf_symptom_reporting">Registo de sintomas</string>
-    <string name="cf_messaging">Mensagens</string>
-    <string name="cf_journal">Diário</string>
-    <string name="cf_assessments">Questionários</string>
-    <string name="cf_ema">Check-ins diários</string>
     <string name="edit_client">Editar cliente</string>
     <string name="client_status">Estado</string>
     <string name="cs_active">Em acompanhamento</string>

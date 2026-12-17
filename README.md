@@ -4,7 +4,7 @@ Native Android client for TherapyTrack, written in Kotlin with Jetpack Compose.
 Both roles: the **client (patient) side** — check-ins, journal, assessments,
 messages, data rights — and the **therapist side** — today's alerts and
 sessions, caseload with invitations, the pre-session brief with goals,
-history charts, shared journal and per-client feature toggles, session notes
+history charts, shared journal, session notes
 with AI drafting (plan- and consent-gated by the server), scheduling,
 messaging, and under **Prática**: plan, credentials, CPD training, supervision
 log, colleague directory, referrals, intervision groups, and the community.

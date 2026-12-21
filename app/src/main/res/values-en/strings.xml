@@ -1023,7 +1023,7 @@
     <string name="rec_no_results">No results</string>
     <string name="rec_diagnosis">Diagnosis</string>
     <string name="rec_risk_on_record">Risk level on record</string>
-    <string name="rec_risk_footnote">Set when the client was added, and raised automatically when a PHQ-9 item 9 answer warrants it. It has no date of its own; the dated rating is the one in each session note.</string>
+    <string name="rec_risk_footnote">Set by you, here or when you added the client. A questionnaire answer does not change it; on older records a PHQ-9 item 9 answer may have raised it. It has no date of its own; the dated rating is the one in each session note.</string>
     <string name="rec_note_outside">Note outside a scheduled session</string>
     <string name="rec_note_outside_sub">Filed under today\'s date</string>
 </resources>

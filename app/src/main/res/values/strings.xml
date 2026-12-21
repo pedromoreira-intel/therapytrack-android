@@ -1055,7 +1055,7 @@
     <string name="rec_no_results">Sem resultados</string>
     <string name="rec_diagnosis">Diagnóstico</string>
     <string name="rec_risk_on_record">Nível de risco no registo</string>
-    <string name="rec_risk_footnote">Definido quando o cliente foi adicionado e elevado automaticamente quando uma resposta ao item 9 do PHQ-9 o justifica. Não tem data própria; a avaliação datada é a de cada nota de sessão.</string>
+    <string name="rec_risk_footnote">Definido por si, aqui ou quando adicionou o cliente. Uma resposta a um questionário não o altera; em registos antigos, uma resposta ao item 9 do PHQ-9 pode tê-lo elevado. Não tem data própria; a avaliação datada é a de cada nota de sessão.</string>
     <string name="rec_note_outside">Nota fora de uma sessão marcada</string>
     <string name="rec_note_outside_sub">Arquivada com a data de hoje</string>
 </resources>

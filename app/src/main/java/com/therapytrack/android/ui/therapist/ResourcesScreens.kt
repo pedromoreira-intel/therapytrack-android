@@ -219,22 +219,20 @@ fun ConferencesScreen(onBack: () -> Unit) {
 /** Cut-offs as published (Kroenke et al., 2001). */
 @Composable
 fun Phq9ScoringScreen(onBack: () -> Unit) {
+    // The paper's "proposed treatment actions" per band are left out until clinically reviewed.
     val rows = listOf(
-        Triple("0–4", R.string.band_minimal, R.string.phq_act_none),
-        Triple("5–9", R.string.band_mild, R.string.phq_act_mild),
-        Triple("10–14", R.string.band_moderate, R.string.phq_act_moderate),
-        Triple("15–19", R.string.band_moderately_severe, R.string.phq_act_mod_severe),
-        Triple("20–27", R.string.band_severe, R.string.phq_act_severe)
+        "0–4" to R.string.band_minimal,
+        "5–9" to R.string.band_mild,
+        "10–14" to R.string.band_moderate,
+        "15–19" to R.string.band_moderately_severe,
+        "20–27" to R.string.band_severe
     )
     SubPage(stringResource(R.string.res_phq9_scoring), onBack) {
         CompactCard {
-            rows.forEachIndexed { i, (score, band, action) ->
+            rows.forEachIndexed { i, (score, band) ->
                 Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
                     Text(score, style = TherapyType.emphasis, color = TherapyColors.navy, modifier = Modifier.width(64.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(band), style = TherapyType.emphasis, color = TherapyColors.ink)
-                        Text(stringResource(action), style = TherapyType.caption, color = TherapyColors.muted)
-                    }
+                    Text(stringResource(band), style = TherapyType.emphasis, color = TherapyColors.ink)
                 }
                 if (i < rows.lastIndex) RowDivider()
             }

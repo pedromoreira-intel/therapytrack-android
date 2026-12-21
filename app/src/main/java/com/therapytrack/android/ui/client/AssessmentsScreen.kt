@@ -84,22 +84,6 @@ fun AssessmentsScreen(state: ClientState, onBack: () -> Unit, onStart: (Api.Inst
 private fun scoreText(instrument: Instrument, score: Double): String =
     if (instrument.api == Api.Instrument.WAISR) String.format("%.1f", score) else score.toInt().toString()
 
-@Composable
-fun bandLabel(instrument: Instrument, responses: List<Int>): String = when (instrument.api) {
-    Api.Instrument.PHQ9 -> stringResource(bandRes(Scoring.phq9Band(responses.sum())))
-    Api.Instrument.GAD7 -> stringResource(bandRes(Scoring.gad7Band(responses.sum())))
-    Api.Instrument.WAISR -> stringResource(when (Scoring.waiSrAlliance(Scoring.waiSrMean(responses))) {
-        Scoring.Alliance.WEAK -> R.string.alliance_weak; Scoring.Alliance.FAIR -> R.string.alliance_fair
-        Scoring.Alliance.MODERATE -> R.string.alliance_moderate; Scoring.Alliance.GOOD -> R.string.alliance_good
-        Scoring.Alliance.STRONG -> R.string.alliance_strong })
-}
-
-private fun bandRes(band: Scoring.Band) = when (band) {
-    Scoring.Band.MINIMAL -> R.string.band_minimal; Scoring.Band.MILD -> R.string.band_mild
-    Scoring.Band.MODERATE -> R.string.band_moderate; Scoring.Band.MODERATELY_SEVERE -> R.string.band_moderately_severe
-    Scoring.Band.SEVERE -> R.string.band_severe
-}
-
 /** One item per screen, answers kept until the outbox has them. */
 @Composable
 fun QuestionnaireScreen(state: ClientState, which: Api.Instrument, onDone: () -> Unit, onCrisis: () -> Unit) {
@@ -120,7 +104,7 @@ fun QuestionnaireScreen(state: ClientState, which: Api.Instrument, onDone: () ->
             Card {
                 Muted(stringResource(R.string.your_score))
                 Text(display, style = MaterialTheme.typography.headlineMedium, color = TherapyColors.navy)
-                Text(bandLabel(instrument, responses), style = MaterialTheme.typography.titleMedium)
+                // No band under the score: the wording of the bands awaits clinical review.
                 Muted(stringResource(when (o) { SaveOutcome.SENT -> R.string.result_sent; SaveOutcome.QUEUED -> R.string.result_queued; SaveOutcome.NOT_STORED -> R.string.result_not_stored }), Modifier.padding(top = 8.dp))
             }
             Spacer(Modifier.height(12.dp))

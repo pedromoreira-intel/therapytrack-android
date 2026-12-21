@@ -160,11 +160,6 @@
     <string name="band_moderate">Moderate</string>
     <string name="band_moderately_severe">Moderately severe</string>
     <string name="band_severe">Severe</string>
-    <string name="alliance_weak">Weak alliance</string>
-    <string name="alliance_fair">Fair alliance</string>
-    <string name="alliance_moderate">Moderate alliance</string>
-    <string name="alliance_good">Good alliance</string>
-    <string name="alliance_strong">Strong alliance</string>
 
     <string name="crisis_title">If you need help now</string>
     <string name="crisis_intro">You don\'t have to wait for your next session. These lines answer at any hour.</string>
@@ -978,11 +973,6 @@
     <string name="lib_instruments">Instruments</string>
     <string name="lib_instruments_note">Measures and their sources. The three this app administers are marked.</string>
     <string name="lib_in_use">IN USE</string>
-    <string name="phq_act_none">None</string>
-    <string name="phq_act_mild">Watchful waiting; repeat at follow-up</string>
-    <string name="phq_act_moderate">Treatment plan; counselling and/or pharmacotherapy</string>
-    <string name="phq_act_mod_severe">Active treatment with pharmacotherapy and/or psychotherapy</string>
-    <string name="phq_act_severe">Immediate initiation of treatment; consider referral to psychiatry</string>
     <string name="phq_item9_note">Any answer above zero on item 9 calls for a risk assessment, whatever the total score.</string>
     <string name="message_short">Message</string>
     <string name="details_short">Details</string>

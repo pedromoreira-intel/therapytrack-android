@@ -172,11 +172,6 @@
     <string name="band_moderate">Moderado</string>
     <string name="band_moderately_severe">Moderadamente grave</string>
     <string name="band_severe">Grave</string>
-    <string name="alliance_weak">Relação frágil</string>
-    <string name="alliance_fair">Relação razoável</string>
-    <string name="alliance_moderate">Relação moderada</string>
-    <string name="alliance_good">Boa relação</string>
-    <string name="alliance_strong">Relação forte</string>
 
     <!-- Crisis -->
     <string name="crisis_title">Se precisar de ajuda agora</string>
@@ -1010,11 +1005,6 @@
     <string name="lib_instruments">Instrumentos</string>
     <string name="lib_instruments_note">Medidas e as suas fontes. Os três que esta app aplica estão assinalados.</string>
     <string name="lib_in_use">EM USO</string>
-    <string name="phq_act_none">Nenhuma</string>
-    <string name="phq_act_mild">Vigilância; repetir no seguimento</string>
-    <string name="phq_act_moderate">Plano de tratamento; psicoterapia e/ou farmacoterapia</string>
-    <string name="phq_act_mod_severe">Tratamento ativo com farmacoterapia e/ou psicoterapia</string>
-    <string name="phq_act_severe">Início imediato de tratamento; considerar referenciação para psiquiatria</string>
     <string name="phq_item9_note">Qualquer resposta acima de zero no item 9 pede avaliação de risco, seja qual for a pontuação total.</string>
     <string name="message_short">Mensagem</string>
     <string name="details_short">Detalhes</string>

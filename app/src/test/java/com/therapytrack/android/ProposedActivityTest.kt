@@ -3,8 +3,11 @@ package com.therapytrack.android
 import com.therapytrack.android.core.ApiActivity
 import com.therapytrack.android.core.ApiActivityLibrary
 import com.therapytrack.android.core.ApiActivityProposal
+import com.therapytrack.android.core.ApiNotification
 import com.therapytrack.android.core.activityJournalText
 import com.therapytrack.android.core.withText
+import com.therapytrack.android.ui.common.Open
+import com.therapytrack.android.ui.common.target
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -17,7 +20,9 @@ class ProposedActivityTest {
         val library = json.decodeFromString<ApiActivityLibrary>(
             """{"version":"2026-12-15","status":"x","activities":[
                 {"id":"valores","kind":"fields","url":"u","name":"Dar um pequeno passo","model":"ACT","intro":"i","followUp":"f","fields":["A","B"]},
-                {"id":"ensaio","kind":"rehearsal","url":"u","name":"Ensaiar uma conversa","intro":"i","scenario":"s","replies":["r1","r2"],"fields":[]}]}""")
+                {"id":"ensaio","kind":"rehearsal","url":"u","name":"Ensaiar uma conversa","intro":"i","scenario":"s","replies":["r1","r2"],"fields":[]},
+                {"id":"escuta","kind":"pair","url":"u","name":"Conversar a dois","intro":"i","prompts":["p1","p2"]}]}""")
+        assertEquals(listOf("p1", "p2"), library.activities.last().prompts)
         val proposals = json.decodeFromString<List<ApiActivityProposal>>(
             """[{"id":7,"activity_id":"ensaio","note":"Antes de quinta.","proposed_at":"2026-12-22 08:14:56"},
                 {"id":8,"activity_id":"left-the-library","note":null,"proposed_at":"2026-12-22 08:15:00"}]""")
@@ -25,6 +30,11 @@ class ProposedActivityTest {
         assertEquals(listOf(7), shown.map { it.first.id })
         assertEquals("Ensaiar uma conversa", shown.single().second.name)
         assertEquals(listOf("r1", "r2"), shown.single().second.replies)
+    }
+
+    @Test fun theFeedEntryOpensTheProposal() {
+        val entry = ApiNotification(id = 1, kind = "activity_proposal", title = "Dra Ana", refId = 7, createdAt = "2026-12-22 08:14:56")
+        assertEquals(Open.Proposal(7), entry.target())
     }
 
     @Test fun onlyAnsweredQuestionsGoToTheJournal() {

@@ -25,6 +25,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import com.therapytrack.android.LocalContainer
@@ -43,6 +45,8 @@ import com.therapytrack.android.ui.common.SupportButton
 import com.therapytrack.android.ui.theme.TherapyColors
 import com.therapytrack.android.ui.theme.TherapyType
 import kotlinx.coroutines.launch
+import kotlinx.serialization.encodeToString
+import java.util.UUID
 
 /**
  * An activity the client's psychologist proposed, opened from Início or from
@@ -56,14 +60,18 @@ import kotlinx.coroutines.launch
 @Composable
 fun ProposedActivityScreen(proposalId: Int?, onBack: () -> Unit, onCrisis: () -> Unit) {
     val container = LocalContainer.current
-    var found by remember { mutableStateOf<Pair<ApiActivityProposal, ApiActivity>?>(null) }
+    // Kept across a rotation or a return from crisis help: what the client is
+    // writing must not turn into "couldn't load" because the phone is offline by then.
+    var kept by rememberSaveable { mutableStateOf<String?>(null) }
+    val found = remember(kept) { kept?.let { container.api.client.json.decodeFromString<Pair<ApiActivityProposal, ApiActivity>>(it) } }
     var loaded by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     var reload by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(reload) {
-        failed = runCatching {
-            found = container.api.myActivityProposals().withText(container.api.activityLibrary()).firstOrNull { it.first.id == proposalId }
+        if (kept == null) failed = runCatching {
+            kept = container.api.myActivityProposals().withText(container.api.activityLibrary())
+                .firstOrNull { it.first.id == proposalId }?.let { container.api.client.json.encodeToString(it) }
         }.isFailure
         loaded = true
     }
@@ -93,10 +101,13 @@ private fun ActivityBody(activity: ApiActivity, note: String?, onDone: () -> Uni
     val scope = rememberCoroutineScope()
     val rehearsalQuestion = stringResource(R.string.rehearsal_answer)
     val questions = if (activity.kind == "rehearsal") listOf(rehearsalQuestion) else activity.fields
-    var answers by rememberSaveable(activity.id) { mutableStateOf(List(questions.size) { "" }) }
+    // Keyed by the count too: answers restored against a library that gained a question start again.
+    var answers by rememberSaveable(activity.id, questions.size) { mutableStateOf(List(questions.size) { "" }) }
+    // The same id on a second tap after the screen was rebuilt mid-save: the server keeps one entry.
+    val entryId = rememberSaveable(activity.id) { UUID.randomUUID().toString() }
     var saving by remember { mutableStateOf(false) }
     var notStored by remember { mutableStateOf(false) }
-    var savedNote by remember { mutableStateOf<Int?>(null) }
+    var savedNote by rememberSaveable { mutableStateOf<Int?>(null) }
 
     Text(activity.name, style = TherapyType.display, color = TherapyColors.navy)
     Text(activity.intro, style = TherapyType.bodyLarge, color = TherapyColors.ink)
@@ -118,7 +129,7 @@ private fun ActivityBody(activity: ApiActivity, note: String?, onDone: () -> Uni
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(question, style = TherapyType.emphasis, color = TherapyColors.ink)
             OutlinedTextField(answers[i], { text -> answers = answers.toMutableList().also { it[i] = text }; notStored = false },
-                Modifier.fillMaxWidth(), minLines = 2, maxLines = 8)
+                Modifier.fillMaxWidth().semantics { contentDescription = question }, minLines = 2, maxLines = 8)
         }
     }
     if (activity.kind == "rehearsal") RehearsalReplies(activity.replies, enabled = answers.firstOrNull().orEmpty().isNotBlank())
@@ -132,11 +143,14 @@ private fun ActivityBody(activity: ApiActivity, note: String?, onDone: () -> Uni
         saving = true
         scope.launch {
             // Through the journal's outbox, as every journal entry: kept on the phone first, private.
-            when (container.journal.save(activity.name, activityJournalText(questions, answers), isPrivate = true)) {
+            val outcome = container.journal.save(activity.name, activityJournalText(questions, answers), isPrivate = true, clientId = entryId)
+            when (outcome) {
                 SaveOutcome.SENT -> savedNote = R.string.activity_kept
                 SaveOutcome.QUEUED -> savedNote = R.string.activity_kept_on_phone
                 SaveOutcome.NOT_STORED -> notStored = true
             }
+            // Once the outbox has it, the form is empty: the confirmation is all that is left to close.
+            if (outcome != SaveOutcome.NOT_STORED) answers = List(questions.size) { "" }
             saving = false
         }
     }

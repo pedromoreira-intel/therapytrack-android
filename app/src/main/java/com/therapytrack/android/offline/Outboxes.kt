@@ -90,9 +90,10 @@ class AssessmentOutbox(queue: DurableQueue<PendingAssessment>, private val api: 
 class JournalOutbox(queue: DurableQueue<PendingJournalEntry>, private val api: Api) :
     Outbox<PendingJournalEntry>(queue, { api.client.currentUserId }, StuckItem.Kind.JOURNAL_ENTRY) {
 
-    suspend fun save(title: String?, content: String, isPrivate: Boolean): SaveOutcome {
+    /** [clientId]: one id per form, so a second tap after the screen was rebuilt is the same entry to the server. */
+    suspend fun save(title: String?, content: String, isPrivate: Boolean, clientId: String = UUID.randomUUID().toString()): SaveOutcome {
         val owner = api.client.currentUserId ?: return SaveOutcome.NOT_STORED
-        return submit(PendingJournalEntry(ownerUserId = owner, title = title, content = content, isPrivate = isPrivate))
+        return submit(PendingJournalEntry(clientId = clientId, ownerUserId = owner, title = title, content = content, isPrivate = isPrivate))
     }
     override suspend fun send(item: PendingJournalEntry) { api.createJournalEntry(
         item.title, item.content, item.isPrivate, item.clientId, Instant.ofEpochMilli(item.createdAtMillis), item.ownerUserId) }

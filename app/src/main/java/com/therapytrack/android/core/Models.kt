@@ -497,6 +497,39 @@ data class ApiReply(
 @Serializable
 data class ApiPostDetail(val post: ApiPost, val replies: List<ApiReply> = emptyList())
 
+// Activities a psychologist proposes -----------------------------------------
+
+/** One technique from the server's library, in the language the app asked for. */
+@Serializable
+data class ApiActivity(
+    val id: String,
+    val kind: String,
+    val name: String,
+    val intro: String,
+    val followUp: String = "",
+    val fields: List<String> = emptyList(),
+    /** «Ensaiar uma conversa»: the situation and the replies the client answers. */
+    val scenario: String? = null,
+    val replies: List<String> = emptyList(),
+    /** «Conversar a dois»: the questions the pair takes turns on. */
+    val prompts: List<String> = emptyList()
+)
+
+@Serializable
+data class ApiActivityLibrary(val activities: List<ApiActivity> = emptyList())
+
+@Serializable
+data class ApiActivityProposal(val id: Int, @SerialName("activity_id") val activityId: String, val note: String? = null)
+
+/** Each open proposal with its text; one whose technique left the library is dropped. */
+fun List<ApiActivityProposal>.withText(library: ApiActivityLibrary): List<Pair<ApiActivityProposal, ApiActivity>> =
+    mapNotNull { p -> library.activities.firstOrNull { it.id == p.activityId }?.let { p to it } }
+
+/** What goes to the private journal: each answered question above its answer, as on iOS. */
+fun activityJournalText(questions: List<String>, answers: List<String>): String =
+    questions.indices.mapNotNull { i -> answers.getOrNull(i)?.trim()?.takeIf { it.isNotEmpty() }?.let { "${questions[i]}\n$it" } }
+        .joinToString("\n\n")
+
 // In-app inbox --------------------------------------------------------------
 
 @Serializable

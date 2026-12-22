@@ -1058,4 +1058,26 @@
     <string name="rec_risk_footnote">Definido quando o cliente foi adicionado e elevado automaticamente quando uma resposta ao item 9 do PHQ-9 o justifica. Não tem data própria; a avaliação datada é a de cada nota de sessão.</string>
     <string name="rec_note_outside">Nota fora de uma sessão marcada</string>
     <string name="rec_note_outside_sub">Arquivada com a data de hoje</string>
+
+    <!-- Activities the psychologist proposed -->
+    <string name="n_activity_proposal">Nova proposta de</string>
+    <string name="proposal_gone">Esta proposta já não está aberta.</string>
+    <string name="proposal_note">Do teu psicólogo</string>
+    <string name="could_not_load_short">Não foi possível carregar.</string>
+    <string name="activity_follow_up">Depois, pergunta-te</string>
+    <string name="activity_keep_journal">Guardar no meu diário privado</string>
+    <string name="activity_only_you">Só tu vês isto. O teu psicólogo só sabe o que levares à sessão.</string>
+    <string name="activity_kept">Guardado no teu diário privado.</string>
+    <string name="activity_kept_on_phone">Guardado neste telemóvel. Segue para o teu diário quando houver ligação.</string>
+    <string name="activity_not_saved">Não foi possível guardar. O que escreveste continua aqui; tenta de novo.</string>
+    <string name="rehearsal_answer">O que responderias?</string>
+    <string name="rehearsal_hear">Ver como respondem</string>
+    <string name="rehearsal_they_reply">A resposta</string>
+    <string name="rehearsal_another">Responde a isto, ou experimenta outra resposta</string>
+    <string name="pair_first">Um de vocês responde. O outro ouve, resume o que ouviu e pergunta: «Percebi bem?»</string>
+    <string name="pair_swapped">Agora troquem: o outro responde, e o primeiro resume o que ouviu.</string>
+    <string name="pair_swap">Trocar papéis</string>
+    <string name="pair_next">Próxima pergunta</string>
+    <string name="pair_finish">Concluir</string>
+    <string name="pair_nothing_kept">Nada do que disserem fica guardado.</string>
 </resources>

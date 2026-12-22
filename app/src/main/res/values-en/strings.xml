@@ -1026,4 +1026,26 @@
     <string name="rec_risk_footnote">Set when the client was added, and raised automatically when a PHQ-9 item 9 answer warrants it. It has no date of its own; the dated rating is the one in each session note.</string>
     <string name="rec_note_outside">Note outside a scheduled session</string>
     <string name="rec_note_outside_sub">Filed under today\'s date</string>
+
+    <!-- Activities the psychologist proposed -->
+    <string name="n_activity_proposal">New proposal from</string>
+    <string name="proposal_gone">This proposal is no longer open.</string>
+    <string name="proposal_note">From your therapist</string>
+    <string name="could_not_load_short">Couldn\'t load this.</string>
+    <string name="activity_follow_up">Afterwards, ask yourself</string>
+    <string name="activity_keep_journal">Keep in my private journal</string>
+    <string name="activity_only_you">Only you can see it. Your therapist only knows what you bring to the session.</string>
+    <string name="activity_kept">Kept in your private journal.</string>
+    <string name="activity_kept_on_phone">Kept on this phone. It goes to your journal when you are connected.</string>
+    <string name="activity_not_saved">Couldn\'t save. What you wrote is still here; try again.</string>
+    <string name="rehearsal_answer">What would you answer?</string>
+    <string name="rehearsal_hear">Hear how they reply</string>
+    <string name="rehearsal_they_reply">They reply</string>
+    <string name="rehearsal_another">Answer that, or try another reply</string>
+    <string name="pair_first">One of you answers. The other listens, sums up what they heard, and asks: «Did I get that right?»</string>
+    <string name="pair_swapped">Now swap: the other one answers, and the first sums up what they heard.</string>
+    <string name="pair_swap">Swap roles</string>
+    <string name="pair_next">Next question</string>
+    <string name="pair_finish">Finish</string>
+    <string name="pair_nothing_kept">Nothing you say is kept.</string>
 </resources>

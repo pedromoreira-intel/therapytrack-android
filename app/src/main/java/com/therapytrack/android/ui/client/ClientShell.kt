@@ -95,11 +95,16 @@ fun ClientShell(onSignedOut: () -> Unit) {
             NavHost(nav, startDestination = "home") {
                 composable("activity") { com.therapytrack.android.ui.common.ActivityScreen(onBack = { nav.popBackStack() }) { open ->
                     if (open is com.therapytrack.android.ui.common.Open.Thread) nav.navigate("messages")
+                    if (open is com.therapytrack.android.ui.common.Open.Proposal) nav.navigate("proposal/${open.id}")
                 } }
                 composable("home") {
                     HomeScreen(state, onActivity = { nav.navigate("activity") }, onCheckIn = { nav.navigate("checkin") }, onCrisis = { nav.navigate("crisis") },
                         onReload = { reloadTick++ }, onTopics = { nav.navigate("topics") }, onBreathing = { nav.navigate("breathing") },
-                        onMyCheckIns = { nav.navigate("mycheckins") }, onQuestionnaires = { nav.navigate("assessments") })
+                        onMyCheckIns = { nav.navigate("mycheckins") }, onQuestionnaires = { nav.navigate("assessments") },
+                        onProposal = { nav.navigate("proposal/$it") })
+                }
+                composable("proposal/{id}") { entry ->
+                    ProposedActivityScreen(entry.arguments?.getString("id")?.toIntOrNull(), onBack = { nav.popBackStack() }, onCrisis = { nav.navigate("crisis") })
                 }
                 composable("mycheckins") { MyCheckInsScreen(onBack = { nav.popBackStack() }) }
                 composable("wellness") {

@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.DirectionsWalk
 import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material.icons.outlined.PersonSearch
@@ -53,6 +54,8 @@ sealed class Open {
     data class Patient(val id: Int) : Open()
     /** A supervision session: the supervisor's side for a request, the finder's side for the rest. */
     data class Supervision(val asSupervisor: Boolean) : Open()
+    /** An activity the client's psychologist proposed. */
+    data class Proposal(val id: Int) : Open()
 }
 
 fun ApiNotification.target(): Open? = when (kind) {
@@ -63,6 +66,7 @@ fun ApiNotification.target(): Open? = when (kind) {
     "alert", "client_record" -> refId?.let { Open.Patient(it) }
     "supervision_request" -> Open.Supervision(asSupervisor = true)
     "supervision_response", "supervision_cancelled", "supervision_changed" -> Open.Supervision(asSupervisor = false)
+    "activity_proposal" -> refId?.let { Open.Proposal(it) }
     else -> null
 }
 
@@ -101,7 +105,8 @@ fun ActivityScreen(onBack: () -> Unit, onOpen: (Open) -> Unit) {
                     IconCircle(size = 36.dp, icon = when (n.kind) { "message" -> Icons.Outlined.ChatBubbleOutline; "alert" -> Icons.Outlined.Warning; "join_request", "join_response" -> Icons.Outlined.Groups; "client_record" -> Icons.Outlined.EditNote
                         "supervision_request", "supervision_response" -> Icons.Outlined.PersonSearch
                         "supervision_cancelled" -> Icons.Outlined.EventBusy
-                        "supervision_changed" -> Icons.Outlined.EditCalendar; else -> Icons.Outlined.SwapHoriz },
+                        "supervision_changed" -> Icons.Outlined.EditCalendar
+                        "activity_proposal" -> Icons.Outlined.DirectionsWalk; else -> Icons.Outlined.SwapHoriz },
                         tint = when (n.kind) { "alert" -> TherapyColors.critical; "supervision_cancelled", "supervision_changed" -> TherapyColors.warning; else -> TherapyColors.navy })
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
@@ -126,6 +131,7 @@ private fun kindLine(n: ApiNotification): String = stringResource(when (n.kind) 
     "client_record" -> R.string.n_client_record
     "supervision_request" -> R.string.n_supervision_request; "supervision_response" -> R.string.n_supervision_response
     "supervision_cancelled" -> R.string.n_supervision_cancelled; "supervision_changed" -> R.string.n_supervision_changed
+    "activity_proposal" -> R.string.n_activity_proposal
     else -> R.string.activity_title
 })
 

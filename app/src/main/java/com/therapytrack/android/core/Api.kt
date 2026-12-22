@@ -472,6 +472,10 @@ class Api(val client: ApiClient) {
         client.request("PUT", "/notifications/read-all" + if (q.isEmpty()) "" else "?$q", buildJsonObject {})
     }
 
+    // Activities the psychologist proposed. Nothing about what the client does with them is sent back.
+    suspend fun activityLibrary(): ApiActivityLibrary = decode(client.request("GET", "/resources/activities").body)
+    suspend fun myActivityProposals(): List<ApiActivityProposal> = list(ApiActivityProposal.serializer(), "/activity-proposals/mine")
+
     private suspend fun <T> list(serializer: kotlinx.serialization.KSerializer<T>, path: String): List<T> =
         json.decodeFromString(ListSerializer(serializer), client.request("GET", path).body)
 

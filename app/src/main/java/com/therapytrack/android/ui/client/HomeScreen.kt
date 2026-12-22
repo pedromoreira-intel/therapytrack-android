@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.Air
 import androidx.compose.material.icons.outlined.Assignment
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Circle
+import androidx.compose.material.icons.outlined.DirectionsWalk
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.AlertDialog
@@ -42,10 +43,13 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.therapytrack.android.LocalContainer
 import com.therapytrack.android.R
+import com.therapytrack.android.core.ApiActivity
+import com.therapytrack.android.core.ApiActivityProposal
 import com.therapytrack.android.core.ApiEmaResponse
 import com.therapytrack.android.core.ApiGoal
 import com.therapytrack.android.core.ApiSessionTopic
 import com.therapytrack.android.core.ApiTimestamp
+import com.therapytrack.android.core.withText
 import com.therapytrack.android.ui.common.BellButton
 import com.therapytrack.android.ui.common.CapsuleButton
 import com.therapytrack.android.ui.common.CompactCard
@@ -74,13 +78,14 @@ import java.util.Locale
 @Composable
 fun HomeScreen(
     state: ClientState, onActivity: () -> Unit, onCheckIn: () -> Unit, onCrisis: () -> Unit, onReload: () -> Unit,
-    onTopics: () -> Unit, onBreathing: () -> Unit, onMyCheckIns: () -> Unit, onQuestionnaires: () -> Unit
+    onTopics: () -> Unit, onBreathing: () -> Unit, onMyCheckIns: () -> Unit, onQuestionnaires: () -> Unit, onProposal: (Int) -> Unit
 ) {
     val container = LocalContainer.current
     val scope = rememberCoroutineScope()
     var latest by remember { mutableStateOf<ApiEmaResponse?>(null) }
     var agreed by remember { mutableStateOf<List<ApiGoal>>(emptyList()) }
     var topics by remember { mutableStateOf<List<ApiSessionTopic>>(emptyList()) }
+    var proposed by remember { mutableStateOf<List<Pair<ApiActivityProposal, ApiActivity>>>(emptyList()) }
     var nextSession by remember { mutableStateOf<Instant?>(null) }
     var updating by remember { mutableStateOf(setOf<Int>()) }
     var offline by remember { mutableStateOf(false) }
@@ -98,6 +103,7 @@ fun HomeScreen(
         } catch (e: Exception) { android.util.Log.w("Home", "check-ins: $e"); offline = true }
         state.patient?.let { loadGoals(it.id) }
         runCatching { topics = container.api.sessionTopics().open }
+        runCatching { proposed = container.api.myActivityProposals().withText(container.api.activityLibrary()) }
         runCatching {
             val now = Instant.now()
             nextSession = container.api.sessions().filter { !it.status.equals("cancelled", true) }
@@ -126,7 +132,7 @@ fun HomeScreen(
         CheckInSection(latest, onCheckIn)
         nextSession?.let { NextSessionLine(it) }
 
-        if (agreed.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (agreed.isNotEmpty() || proposed.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SectionLabel(stringResource(R.string.agreed_in_session))
             CompactCard {
                 agreed.forEachIndexed { i, goal ->
@@ -152,7 +158,12 @@ fun HomeScreen(
                         }
                         if (goal.id in updating) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = TherapyColors.navy)
                     }
-                    if (i < agreed.lastIndex) RowDivider(inset = 48.dp)
+                    if (i < agreed.lastIndex || proposed.isNotEmpty()) RowDivider(inset = 48.dp)
+                }
+                // What the psychologist proposed. Opening one tells them nothing.
+                proposed.forEachIndexed { i, (proposal, activity) ->
+                    CompactLinkRow(Icons.Outlined.DirectionsWalk, activity.name, activity.intro) { onProposal(proposal.id) }
+                    if (i < proposed.lastIndex) RowDivider(inset = 48.dp)
                 }
             }
         }

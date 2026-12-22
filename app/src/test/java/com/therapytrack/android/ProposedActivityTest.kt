@@ -1,5 +1,6 @@
 package com.therapytrack.android
 
+import com.therapytrack.android.core.Api
 import com.therapytrack.android.core.ApiActivity
 import com.therapytrack.android.core.ApiActivityLibrary
 import com.therapytrack.android.core.ApiActivityProposal
@@ -44,6 +45,13 @@ class ProposedActivityTest {
     @Test fun theFeedEntryOpensTheProposal() {
         val entry = ApiNotification(id = 1, kind = "activity_proposal", title = "Dra Ana", refId = 7, createdAt = "2026-12-22 08:14:56")
         assertEquals(Open.Proposal(7), entry.target())
+    }
+
+    @Test fun aRequestedQuestionnaireIsFoundByTheServersNameForIt() {
+        assertEquals(listOf(Api.Instrument.PHQ9, Api.Instrument.GAD7, Api.Instrument.WAISR, null),
+            listOf("phq9", "gad7", "wai_sr", "beck").map(Api.Instrument::requested))
+        val entry = ApiNotification(id = 2, kind = "questionnaire_request", title = "Dra Ana", refId = 3, createdAt = "2026-12-22 10:01:16")
+        assertEquals(Open.Questionnaires, entry.target())
     }
 
     @Test fun onlyAnsweredQuestionsGoToTheJournal() {

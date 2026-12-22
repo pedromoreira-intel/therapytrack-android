@@ -1062,6 +1062,8 @@
     <!-- Activities the psychologist proposed -->
     <string name="n_activity_proposal">Nova proposta de</string>
     <string name="proposal_gone">Esta proposta já não está aberta.</string>
+    <string name="n_questionnaire_request">Novo pedido de</string>
+    <string name="asked_before_session">Pedido para antes da tua próxima sessão</string>
     <string name="proposal_note">Do teu psicólogo</string>
     <string name="could_not_load_short">Não foi possível carregar.</string>
     <string name="activity_follow_up">Depois, pergunta-te</string>

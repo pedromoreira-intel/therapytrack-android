@@ -1030,6 +1030,8 @@
     <!-- Activities the psychologist proposed -->
     <string name="n_activity_proposal">New proposal from</string>
     <string name="proposal_gone">This proposal is no longer open.</string>
+    <string name="n_questionnaire_request">New request from</string>
+    <string name="asked_before_session">Asked for before your next session</string>
     <string name="proposal_note">From your therapist</string>
     <string name="could_not_load_short">Couldn\'t load this.</string>
     <string name="activity_follow_up">Afterwards, ask yourself</string>

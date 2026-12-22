@@ -78,7 +78,7 @@ fun TherapistShell(onSignedOut: () -> Unit) {
                         is com.therapytrack.android.ui.common.Open.Patient -> nav.navigate("patient/${open.id}")
                         is com.therapytrack.android.ui.common.Open.Supervision -> nav.navigate(if (open.asSupervisor) "supervision/offer" else "supervision/find")
                         // An entry of the client profile: the practice has nowhere to open it.
-                        is com.therapytrack.android.ui.common.Open.Proposal -> {}
+                        is com.therapytrack.android.ui.common.Open.Proposal, com.therapytrack.android.ui.common.Open.Questionnaires -> {}
                     }
                 } }
                 composable("today") { TodayScreen(onActivity = { nav.navigate("activity") }, onPatient = { nav.navigate("patient/$it") }, onSession = { nav.navigate(sessionRoute(it, it.hasEnded())) }, onAgenda = { nav.navigate("agenda") }, onClients = { nav.navigate("clients") }, onNewClient = { nav.navigate("clients?new=1") }, onMessages = { nav.navigate("threads") }) }

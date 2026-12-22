@@ -475,11 +475,18 @@ class Api(val client: ApiClient) {
     // Activities the psychologist proposed. Nothing about what the client does with them is sent back.
     suspend fun activityLibrary(): ApiActivityLibrary = decode(client.request("GET", "/resources/activities").body)
     suspend fun myActivityProposals(): List<ApiActivityProposal> = list(ApiActivityProposal.serializer(), "/activity-proposals/mine")
+    // Questionnaires the psychologist asked for. Answering one, from anywhere in the app, closes its request.
+    suspend fun myQuestionnaireRequests(): List<ApiQuestionnaireRequest> = list(ApiQuestionnaireRequest.serializer(), "/questionnaire-requests/mine")
 
     private suspend fun <T> list(serializer: kotlinx.serialization.KSerializer<T>, path: String): List<T> =
         json.decodeFromString(ListSerializer(serializer), client.request("GET", path).body)
 
     enum class Instrument(val path: String, val displayName: String) {
-        PHQ9("phq9", "PHQ-9"), GAD7("gad7", "GAD-7"), WAISR("wai-sr", "WAI-SR")
+        PHQ9("phq9", "PHQ-9"), GAD7("gad7", "GAD-7"), WAISR("wai-sr", "WAI-SR");
+
+        companion object {
+            /** From a request's name for it (wai_sr); null for one this build does not know. */
+            fun requested(name: String): Instrument? = entries.firstOrNull { it.path.replace('-', '_') == name }
+        }
     }
 }

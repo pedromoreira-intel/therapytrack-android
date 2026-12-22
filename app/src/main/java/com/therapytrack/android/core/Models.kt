@@ -521,6 +521,10 @@ data class ApiActivityLibrary(val activities: List<ApiActivity> = emptyList())
 @Serializable
 data class ApiActivityProposal(val id: Int, @SerialName("activity_id") val activityId: String, val note: String? = null)
 
+/** A questionnaire the psychologist asked for and the client has not answered. [instrument] is phq9, gad7 or wai_sr. */
+@Serializable
+data class ApiQuestionnaireRequest(val id: Int, val instrument: String)
+
 /** Each open proposal with its text; one whose technique left the library is dropped. */
 fun List<ApiActivityProposal>.withText(library: ApiActivityLibrary): List<Pair<ApiActivityProposal, ApiActivity>> =
     mapNotNull { p -> library.activities.firstOrNull { it.id == p.activityId }?.let { p to it } }

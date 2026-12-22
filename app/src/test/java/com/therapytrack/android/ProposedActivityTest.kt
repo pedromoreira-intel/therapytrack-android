@@ -8,6 +8,7 @@ import com.therapytrack.android.core.activityJournalText
 import com.therapytrack.android.core.withText
 import com.therapytrack.android.ui.common.Open
 import com.therapytrack.android.ui.common.target
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -30,6 +31,14 @@ class ProposedActivityTest {
         assertEquals(listOf(7), shown.map { it.first.id })
         assertEquals("Ensaiar uma conversa", shown.single().second.name)
         assertEquals(listOf("r1", "r2"), shown.single().second.replies)
+    }
+
+    /** The screen keeps the loaded proposal as text across a rebuild, with the app's own JSON settings. */
+    @Test fun aLoadedProposalSurvivesBeingSavedWithTheScreen() {
+        val app = Json { ignoreUnknownKeys = true; explicitNulls = false; encodeDefaults = false }
+        val loaded = ApiActivityProposal(id = 7, activityId = "ensaio", note = null) to
+            ApiActivity(id = "ensaio", kind = "rehearsal", name = "Ensaiar uma conversa", intro = "i", scenario = "s", replies = listOf("r1"))
+        assertEquals(loaded, app.decodeFromString<Pair<ApiActivityProposal, ApiActivity>>(app.encodeToString(loaded)))
     }
 
     @Test fun theFeedEntryOpensTheProposal() {

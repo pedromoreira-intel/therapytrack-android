@@ -1031,6 +1031,14 @@
     <string name="n_activity_proposal">New proposal from</string>
     <string name="proposal_gone">This proposal is no longer open.</string>
     <string name="n_questionnaire_request">New request from</string>
+    <string name="n_session_absence">Session with</string>
+    <string name="n_follow_up">Follow-up with</string>
+    <string name="abs_cannot_come">Says they can\'t come</string>
+    <string name="abs_can_come">Can come after all</string>
+    <string name="abs_moved">The session was moved</string>
+    <string name="abs_cancelled">The session was cancelled</string>
+    <string name="fu_ended">Has ended</string>
+    <string name="fu_reopened">Was reopened</string>
     <string name="asked_before_session">Asked for before your next session</string>
     <string name="proposal_note">From your therapist</string>
     <string name="could_not_load_short">Couldn\'t load this.</string>

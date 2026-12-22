@@ -137,6 +137,7 @@ private fun kindLine(n: ApiNotification): String = stringResource(when (n.kind) 
     "supervision_request" -> R.string.n_supervision_request; "supervision_response" -> R.string.n_supervision_response
     "supervision_cancelled" -> R.string.n_supervision_cancelled; "supervision_changed" -> R.string.n_supervision_changed
     "activity_proposal" -> R.string.n_activity_proposal; "questionnaire_request" -> R.string.n_questionnaire_request
+    "session_absence" -> R.string.n_session_absence; "follow_up" -> R.string.n_follow_up
     else -> R.string.activity_title
 })
 
@@ -150,5 +151,14 @@ private fun bodyLine(kind: String, body: String): String = when (kind) {
         "journal" -> stringResource(R.string.rec_journal)
         else -> body
     }
+    // The client cannot come, or their psychologist moved or cancelled the session in answer.
+    "session_absence" -> when (body) {
+        "cannot_come" -> stringResource(R.string.abs_cannot_come)
+        "can_come" -> stringResource(R.string.abs_can_come)
+        "moved" -> stringResource(R.string.abs_moved)
+        "cancelled" -> stringResource(R.string.abs_cancelled)
+        else -> body
+    }
+    "follow_up" -> stringResource(if (body == "reopened") R.string.fu_reopened else R.string.fu_ended)
     else -> body
 }

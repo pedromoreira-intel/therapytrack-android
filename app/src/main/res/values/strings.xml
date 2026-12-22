@@ -1063,6 +1063,14 @@
     <string name="n_activity_proposal">Nova proposta de</string>
     <string name="proposal_gone">Esta proposta já não está aberta.</string>
     <string name="n_questionnaire_request">Novo pedido de</string>
+    <string name="n_session_absence">Sessão com</string>
+    <string name="n_follow_up">Acompanhamento com</string>
+    <string name="abs_cannot_come">Diz que não pode vir</string>
+    <string name="abs_can_come">Afinal pode vir</string>
+    <string name="abs_moved">A sessão mudou de hora</string>
+    <string name="abs_cancelled">A sessão foi cancelada</string>
+    <string name="fu_ended">Terminou</string>
+    <string name="fu_reopened">Foi reaberto</string>
     <string name="asked_before_session">Pedido para antes da tua próxima sessão</string>
     <string name="proposal_note">Do teu psicólogo</string>
     <string name="could_not_load_short">Não foi possível carregar.</string>
